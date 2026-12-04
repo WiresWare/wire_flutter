@@ -1,3 +1,10 @@
+## 1.4.0:
+- Updated Wire dependency to `^1.7.0` and aligned all examples with it.
+- Modernized the package and examples for Dart 3 / Flutter 3 (new-style typedefs,
+  `super.key`, snake_case file names, Material typography names).
+- `WireDataBuilder` now handles nullable data explicitly and unsubscribes with the
+  named `listener:` argument used by Wire 1.7.0.
+
 ## 1.3.2:
 - Dependencies update: Wire library version 1.5.4 
 - Examples checked for run and updated as well to wire 1.5.4
