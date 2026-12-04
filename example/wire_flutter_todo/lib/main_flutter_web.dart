@@ -16,6 +16,7 @@ Future<void> main() async {
   final todoModel = TodoModel(databaseService);
 
   if (await todoModel.whenReady) {
+    print('> Main -> main: todoModel.whenReady');
     TodoController(todoModel);
     runApp(TodoAppFlutter());
   }

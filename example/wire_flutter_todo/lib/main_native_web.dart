@@ -24,6 +24,7 @@ Future<void> main() async {
     RouteController();
     TodoAppWeb();
   } else {
+    print('> Main -> main: todoModel.whenReady = false');
     (window.document.querySelector('#todoapp') as HTMLElement?)
       ?..innerHTML = '<h2>Error during model initialization</h2>'.toJS
       ..style.textAlign = 'center'

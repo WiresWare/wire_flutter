@@ -32,7 +32,8 @@ linter:
     # The example keeps the original UpperCamelCase file names from the
     # Flutter Architecture Sample, so the idiomatic file_names lint is off.
     file_names: false
-    # avoid_print: false  # Uncomment to disable the `avoid_print` rule
+    # The main_* entry points keep their diagnostic print statements.
+    avoid_print: false
     # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
 
 # Additional information about this file can be found at
