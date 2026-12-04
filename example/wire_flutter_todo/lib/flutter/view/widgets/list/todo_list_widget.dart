@@ -52,7 +52,6 @@ class TodoList extends StatelessWidget {
                             );
                           },
                           onToggle: (value) {
-                            print('> TodoItem click $todoId');
                             Wire.send(ViewSignals.TOGGLE, payload: todoId);
                           }),
                     );
@@ -77,10 +76,7 @@ class TodoList extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        action: SnackBarAction(
-            label: 'Undo',
-            onPressed: () =>
-                Wire.send(ViewSignals.INPUT, payload: InputDTO(todoVO.text, todoVO.note, todoVO.completed))),
+        action: SnackBarAction(label: 'Undo', onPressed: () => Wire.send(ViewSignals.INPUT, payload: InputDTO(todoVO.text, todoVO.note, todoVO.completed))),
       ),
     );
   }

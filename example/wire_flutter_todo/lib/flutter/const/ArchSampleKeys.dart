@@ -1,49 +1,49 @@
 import 'package:flutter/widgets.dart';
 
 class ArchSampleKeys {
-  static var addTodoScreen = UniqueKey();
-  static var saveTodoFab = UniqueKey();
-  static var saveNewTodo = UniqueKey();
-  static var taskField = UniqueKey();
-  static var noteField = UniqueKey();
-  static var todoDetailsScreen = UniqueKey();
-  static var deleteTodoButton = UniqueKey();
-  static var detailsTodoItemCheckbox = UniqueKey();
-  static var detailsTodoItemTask = UniqueKey();
-  static var detailsTodoItemNote = UniqueKey();
-  static var editTodoFab = UniqueKey();
-  static var homeScreen = UniqueKey();
-  static var addTodoFab = UniqueKey();
-  static var statsTab = UniqueKey();
-  static var todoTab = UniqueKey();
-  static var tabs = UniqueKey();
-  static var statsCounter = UniqueKey();
-  static var statsNumCompleted = UniqueKey();
-  static var statsNumActive = UniqueKey();
-  static var todosLoading = UniqueKey();
-  static var todoList = UniqueKey();
-  static var snackbar = UniqueKey();
-  static var toggleAll = UniqueKey();
-  static var clearCompleted = UniqueKey();
-  static var extraActionsButton = UniqueKey();
-  static var filterButton = UniqueKey();
-  static var allFilter = UniqueKey();
-  static var activeFilter = UniqueKey();
-  static var completedFilter = UniqueKey();
+  static final UniqueKey addTodoScreen = UniqueKey();
+  static final UniqueKey saveTodoFab = UniqueKey();
+  static final UniqueKey saveNewTodo = UniqueKey();
+  static final UniqueKey taskField = UniqueKey();
+  static final UniqueKey noteField = UniqueKey();
+  static final UniqueKey todoDetailsScreen = UniqueKey();
+  static final UniqueKey deleteTodoButton = UniqueKey();
+  static final UniqueKey detailsTodoItemCheckbox = UniqueKey();
+  static final UniqueKey detailsTodoItemTask = UniqueKey();
+  static final UniqueKey detailsTodoItemNote = UniqueKey();
+  static final UniqueKey editTodoFab = UniqueKey();
+  static final UniqueKey homeScreen = UniqueKey();
+  static final UniqueKey addTodoFab = UniqueKey();
+  static final UniqueKey statsTab = UniqueKey();
+  static final UniqueKey todoTab = UniqueKey();
+  static final UniqueKey tabs = UniqueKey();
+  static final UniqueKey statsCounter = UniqueKey();
+  static final UniqueKey statsNumCompleted = UniqueKey();
+  static final UniqueKey statsNumActive = UniqueKey();
+  static final UniqueKey todosLoading = UniqueKey();
+  static final UniqueKey todoList = UniqueKey();
+  static final UniqueKey snackbar = UniqueKey();
+  static final UniqueKey toggleAll = UniqueKey();
+  static final UniqueKey clearCompleted = UniqueKey();
+  static final UniqueKey extraActionsButton = UniqueKey();
+  static final UniqueKey filterButton = UniqueKey();
+  static final UniqueKey allFilter = UniqueKey();
+  static final UniqueKey activeFilter = UniqueKey();
+  static final UniqueKey completedFilter = UniqueKey();
 
-  static todoItemCheckbox(id) {
+  static Key todoItemCheckbox(String id) {
     return Key(id);
   }
 
-  static todoItemTask(id) {
+  static Key todoItemTask(String id) {
     return Key(id);
   }
 
-  static todoItemNote(id) {
+  static Key todoItemNote(String id) {
     return Key(id);
   }
 
-  static todoItem(id) {
+  static Key todoItem(String id) {
     return Key(id);
   }
 }

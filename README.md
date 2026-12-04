@@ -10,7 +10,7 @@ WireDataBuilder<int>(
   dataKey: CounterDataKey.COUNT,
   builder: (context, value) => Text(
     '$value',
-    style: Theme.of(context).textTheme.headline4,
+    style: Theme.of(context).textTheme.headlineMedium,
   )
 )
 ```

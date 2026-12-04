@@ -1,4 +1,6 @@
 // ignore: avoid_web_libraries_in_flutter
+import 'dart:js_interop';
+
 import 'package:web/web.dart';
 
 import 'package:wire/wire.dart';
@@ -9,8 +11,8 @@ import 'package:wire_example_shared/todo/model/todo_model.dart';
 import 'package:wire_example_shared/todo/service/web_database_service.dart';
 import 'package:wire_flutter_todo/web/app.dart';
 
-var todoModel;
-var todoController;
+TodoModel? todoModel;
+TodoController? todoController;
 
 Future<void> main() async {
   Wire.middleware(TodoMiddleware());
@@ -24,7 +26,7 @@ Future<void> main() async {
   } else {
     print('> Main -> main: todoModel.whenReady = false');
     (window.document.querySelector('#todoapp') as HTMLElement?)
-      ?..innerHtml = '<h2>Error during model initialization</h2>'
+      ?..innerHTML = '<h2>Error during model initialization</h2>'.toJS
       ..style.textAlign = 'center'
       ..style.padding = '2rem 0';
   }

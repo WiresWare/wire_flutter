@@ -12,12 +12,12 @@ class TodoItem extends StatelessWidget {
   final GestureTapCallback onTap;
   final ValueChanged<bool?>? onToggle;
 
-  TodoItem({
-    Key? key,
+  const TodoItem({
+    super.key,
     required this.id,
     required this.onTap,
     required this.onToggle,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +35,14 @@ class TodoItem extends StatelessWidget {
           title: Text(
             todoVO.text,
             key: ArchSampleKeys.todoItemTask(todoVO.id),
-            style: Theme.of(context).textTheme.headline6,
+            style: Theme.of(context).textTheme.titleLarge,
           ),
           subtitle: Text(
             todoVO.note,
             key: ArchSampleKeys.todoItemNote(todoVO.id),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.subtitle1,
+            style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
       ),

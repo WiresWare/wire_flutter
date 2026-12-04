@@ -53,7 +53,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   builder: (context, value) {
                     return Text(
                       '$value',
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     );
                   })
             ],

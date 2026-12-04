@@ -11,7 +11,7 @@ dependencies:
     sdk: flutter
   universal_platform: ^1.0.0+1
   web: ^1.1.1
-  wire: ^1.6.1
+  wire: ^1.7.0
   wire_flutter:
     path: ../..
   wire_example_shared:
@@ -22,6 +22,7 @@ dev_dependencies:
     sdk: flutter
   flutter_driver:
     sdk: flutter
+  flutter_lints: ^6.0.0
   build_web_compilers: ^4.0.5
   build_runner: ^2.4.6
 

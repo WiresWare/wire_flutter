@@ -53,7 +53,6 @@ class HomeScreenState extends State<HomeScreen> {
                   allComplete: allCompleted,
                   hasCompletedTodos: hasCompletedTodos,
                   onSelected: (action) {
-                    print('> ExtraActionsButton -> action: $action');
                     if (action == ExtraAction.toggleAllComplete) {
                       Wire.send(ViewSignals.COMPLETE_ALL, payload: !allCompleted);
                     } else if (action == ExtraAction.clearCompleted) {
@@ -69,13 +68,13 @@ class HomeScreenState extends State<HomeScreen> {
         floatingActionButton: FloatingActionButton(
           key: ArchSampleKeys.addTodoFab,
           onPressed: () => Navigator.pushNamed(context, TodoRoutes.addTodo),
-          child: Icon(Icons.add),
           tooltip: 'Add Todo',
+          child: const Icon(Icons.add),
         ),
         bottomNavigationBar: createBottomNavigationWidget(activeTab));
   }
 
-  Widget createBottomNavigationWidget(activeTab) => BottomNavigationBar(
+  Widget createBottomNavigationWidget(AppTab activeTab) => BottomNavigationBar(
         key: ArchSampleKeys.tabs,
         currentIndex: AppTab.values.indexOf(activeTab),
         onTap: (index) {

@@ -63,13 +63,13 @@ class DetailScreen extends StatelessWidget {
                         child: Text(
                           todoVO.text,
                           key: ArchSampleKeys.detailsTodoItemTask,
-                          style: Theme.of(context).textTheme.headline6,
+                          style: Theme.of(context).textTheme.titleLarge,
                         ),
                       ),
                       Text(
                         todoVO.note,
                         key: ArchSampleKeys.detailsTodoItemNote,
-                        style: Theme.of(context).textTheme.subtitle1,
+                        style: Theme.of(context).textTheme.titleMedium,
                       )
                     ],
                   ),
@@ -81,13 +81,13 @@ class DetailScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Edit Todo',
-        child: Icon(Icons.edit),
         key: ArchSampleKeys.editTodoFab,
         onPressed: () {
           Navigator.of(context).push(
             MaterialPageRoute(builder: (context) => AddEditScreen(id: id)),
           );
         },
+        child: Icon(Icons.edit),
       ),
     );
   }

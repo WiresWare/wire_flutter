@@ -26,7 +26,7 @@ class Stats extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: 8.0),
                 child: Text(
                   'Completed Todos',
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
               Padding(
@@ -34,14 +34,14 @@ class Stats extends StatelessWidget {
                 child: Text(
                   '$numCompleted',
                   key: ArchSampleKeys.statsNumCompleted,
-                  style: Theme.of(context).textTheme.headline2,
+                  style: Theme.of(context).textTheme.displayMedium,
                 ),
               ),
               Padding(
                 padding: EdgeInsets.only(bottom: 8.0),
                 child: Text(
                   'Active Todos',
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
               Padding(
@@ -49,7 +49,7 @@ class Stats extends StatelessWidget {
                 child: Text(
                   '$notCompletedCount',
                   key: ArchSampleKeys.statsNumActive,
-                  style: Theme.of(context).textTheme.headline2,
+                  style: Theme.of(context).textTheme.displayMedium,
                 ),
               )
             ],
