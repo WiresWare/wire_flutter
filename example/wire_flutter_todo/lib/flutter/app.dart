@@ -3,11 +3,13 @@
 // in the LICENSE file.
 
 import 'package:flutter/material.dart';
-import 'package:wire_flutter_todo/flutter/const/Routes.dart';
+import 'package:wire_flutter_todo/flutter/const/routes.dart';
 import 'package:wire_flutter_todo/flutter/view/screens/add_edit_screen.dart';
 import 'package:wire_flutter_todo/flutter/view/screens/home_screen.dart';
 
 class TodoAppFlutter extends StatelessWidget {
+  const TodoAppFlutter({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -28,25 +30,25 @@ class ArchSampleTheme {
   static ThemeData get theme {
     final themeData = ThemeData.dark();
     final textTheme = themeData.textTheme;
-    final body1 =
-        textTheme.bodyText1!.copyWith(decorationColor: Colors.transparent);
+    final bodyMedium = textTheme.bodyMedium!.copyWith(decorationColor: Colors.transparent);
 
     return ThemeData.dark().copyWith(
       primaryColor: Colors.grey[800],
-      // accentColor: Colors.cyan[300],
+      colorScheme: themeData.colorScheme.copyWith(
+        secondary: Colors.cyan[300],
+      ),
       // buttonColor: Colors.grey[800],
       // textSelectionColor: Colors.cyan[100],
-      toggleableActiveColor: Colors.cyan[300],
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: Colors.cyan[300],
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: themeData.dialogBackgroundColor,
-        contentTextStyle: body1,
+        contentTextStyle: bodyMedium,
         actionTextColor: Colors.cyan[300],
       ),
       textTheme: textTheme.copyWith(
-        bodyText1: body1,
+        bodyMedium: bodyMedium,
       ),
     );
   }

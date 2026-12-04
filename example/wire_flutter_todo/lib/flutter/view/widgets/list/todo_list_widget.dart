@@ -10,7 +10,7 @@ import 'package:wire_example_shared/todo/const/view_signals.dart';
 import 'package:wire_example_shared/todo/data/dto/input_dto.dart';
 import 'package:wire_example_shared/todo/data/vo/todo_vo.dart';
 import 'package:wire_flutter/wire_flutter.dart';
-import 'package:wire_flutter_todo/flutter/const/ArchSampleKeys.dart';
+import 'package:wire_flutter_todo/flutter/const/arch_sample_keys.dart';
 import 'package:wire_flutter_todo/flutter/view/screens/detail_screen.dart';
 import 'package:wire_flutter_todo/flutter/view/widgets/list/todo_item_widget.dart';
 
@@ -52,7 +52,6 @@ class TodoList extends StatelessWidget {
                             );
                           },
                           onToggle: (value) {
-                            print('> TodoItem click $todoId');
                             Wire.send(ViewSignals.TOGGLE, payload: todoId);
                           }),
                     );
@@ -77,10 +76,7 @@ class TodoList extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        action: SnackBarAction(
-            label: 'Undo',
-            onPressed: () =>
-                Wire.send(ViewSignals.INPUT, payload: InputDTO(todoVO.text, todoVO.note, todoVO.completed))),
+        action: SnackBarAction(label: 'Undo', onPressed: () => Wire.send(ViewSignals.INPUT, payload: InputDTO(todoVO.text, todoVO.note, todoVO.completed))),
       ),
     );
   }

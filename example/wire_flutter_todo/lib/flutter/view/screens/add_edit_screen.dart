@@ -11,7 +11,7 @@ import 'package:wire_example_shared/todo/data/dto/edit_dto.dart';
 import 'package:wire_example_shared/todo/data/dto/input_dto.dart';
 import 'package:wire_example_shared/todo/data/vo/todo_vo.dart';
 import 'package:wire_flutter/wire_flutter.dart';
-import 'package:wire_flutter_todo/flutter/const/ArchSampleKeys.dart';
+import 'package:wire_flutter_todo/flutter/const/arch_sample_keys.dart';
 
 class AddEditScreen extends StatefulWidget {
   final String? id;
@@ -21,10 +21,10 @@ class AddEditScreen extends StatefulWidget {
   }) : super(key: ArchSampleKeys.addTodoScreen);
 
   @override
-  _AddEditScreenState createState() => _AddEditScreenState();
+  AddEditScreenState createState() => AddEditScreenState();
 }
 
-class _AddEditScreenState extends State<AddEditScreen> {
+class AddEditScreenState extends State<AddEditScreen> {
   static final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   String _text = '';
@@ -32,7 +32,6 @@ class _AddEditScreenState extends State<AddEditScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print('isEditing $isEditing');
     return Scaffold(
       appBar: AppBar(
         title: Text(isEditing ? "Edit Todo" : "Add Todo"),
@@ -73,13 +72,13 @@ class _AddEditScreenState extends State<AddEditScreen> {
     );
   }
 
-  Widget buildListViewWidget(context, todoVO) => ListView(
+  Widget buildListViewWidget(BuildContext context, TodoVO? todoVO) => ListView(
         children: [
           TextFormField(
             initialValue: todoVO?.text ?? '',
             key: ArchSampleKeys.taskField,
             autofocus: isEditing ? false : true,
-            style: Theme.of(context).textTheme.headline6,
+            style: Theme.of(context).textTheme.titleLarge,
             decoration: InputDecoration(hintText: 'New Todo'),
             validator: (val) => val!.trim().isEmpty ? 'Empty Todo' : null,
             onSaved: (value) => _text = value!,
@@ -88,7 +87,7 @@ class _AddEditScreenState extends State<AddEditScreen> {
             initialValue: todoVO?.note ?? '',
             key: ArchSampleKeys.noteField,
             maxLines: 10,
-            style: Theme.of(context).textTheme.subtitle1,
+            style: Theme.of(context).textTheme.titleMedium,
             decoration: InputDecoration(
               hintText: 'Notes',
             ),

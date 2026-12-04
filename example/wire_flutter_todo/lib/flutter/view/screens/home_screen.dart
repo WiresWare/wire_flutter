@@ -8,10 +8,10 @@ import 'package:wire_example_shared/todo/const/data_keys.dart';
 import 'package:wire_example_shared/todo/const/filter_values.dart';
 import 'package:wire_example_shared/todo/const/view_signals.dart';
 import 'package:wire_flutter/wire_flutter.dart';
-import 'package:wire_flutter_todo/flutter/const/ArchSampleKeys.dart';
-import 'package:wire_flutter_todo/flutter/const/Routes.dart';
-import 'package:wire_flutter_todo/flutter/enum/AppTab.dart';
-import 'package:wire_flutter_todo/flutter/enum/ExtraAction.dart';
+import 'package:wire_flutter_todo/flutter/const/arch_sample_keys.dart';
+import 'package:wire_flutter_todo/flutter/const/routes.dart';
+import 'package:wire_flutter_todo/flutter/enum/app_tab.dart';
+import 'package:wire_flutter_todo/flutter/enum/extra_action.dart';
 import 'package:wire_flutter_todo/flutter/view/widgets/buttons/extra_actions_button.dart';
 import 'package:wire_flutter_todo/flutter/view/widgets/buttons/filter_button.dart';
 import 'package:wire_flutter_todo/flutter/view/widgets/list/todo_list_widget.dart';
@@ -53,7 +53,6 @@ class HomeScreenState extends State<HomeScreen> {
                   allComplete: allCompleted,
                   hasCompletedTodos: hasCompletedTodos,
                   onSelected: (action) {
-                    print('> ExtraActionsButton -> action: $action');
                     if (action == ExtraAction.toggleAllComplete) {
                       Wire.send(ViewSignals.COMPLETE_ALL, payload: !allCompleted);
                     } else if (action == ExtraAction.clearCompleted) {
@@ -69,13 +68,13 @@ class HomeScreenState extends State<HomeScreen> {
         floatingActionButton: FloatingActionButton(
           key: ArchSampleKeys.addTodoFab,
           onPressed: () => Navigator.pushNamed(context, TodoRoutes.addTodo),
-          child: Icon(Icons.add),
           tooltip: 'Add Todo',
+          child: const Icon(Icons.add),
         ),
         bottomNavigationBar: createBottomNavigationWidget(activeTab));
   }
 
-  Widget createBottomNavigationWidget(activeTab) => BottomNavigationBar(
+  Widget createBottomNavigationWidget(AppTab activeTab) => BottomNavigationBar(
         key: ArchSampleKeys.tabs,
         currentIndex: AppTab.values.indexOf(activeTab),
         onTap: (index) {

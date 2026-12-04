@@ -3,8 +3,8 @@ library wire_flutter;
 import 'package:flutter/widgets.dart';
 import 'package:wire/wire.dart';
 
-typedef Widget WireDataWidgetBuilder<S>(BuildContext context, S value);
-typedef Widget WireDataWidgetNullBuilder(BuildContext context);
+typedef WireDataWidgetBuilder<S> = Widget Function(BuildContext context, S value);
+typedef WireDataWidgetNullBuilder = Widget Function(BuildContext context);
 
 /// A Flutter widget that listens to data changes from the Wire data bus
 /// and rebuilds its UI accordingly. It provides a reactive way to build widgets
@@ -30,20 +30,20 @@ class WireDataBuilder<T> extends StatefulWidget {
   /// subscribe to subsequent data changes. Defaults to `false`.
   final bool isStatic;
 
-  WireDataBuilder({
-    Key? key,
+  const WireDataBuilder({
+    super.key,
     required this.dataKey,
     required this.builder,
     this.rebuildWhen,
     this.nullBuilder,
     this.isStatic = false,
-  }) : super(key: key);
+  });
 
   @override
-  _WireDataBuilderState<T> createState() => _WireDataBuilderState<T>();
+  WireDataBuilderState<T> createState() => WireDataBuilderState<T>();
 }
 
-class _WireDataBuilderState<T> extends State<WireDataBuilder<T>> {
+class WireDataBuilderState<T> extends State<WireDataBuilder<T>> {
   @override
   void initState() {
     super.initState();
@@ -51,12 +51,13 @@ class _WireDataBuilderState<T> extends State<WireDataBuilder<T>> {
     Wire.data<T>(widget.dataKey).subscribe(_onWireData);
   }
 
-  void _onWireData(T value) {
-    print('> WireDataBuilder ${widget.dataKey} -> _onWireData: value = $value');
+  Future<void> _onWireData(T? value) async {
     if (!mounted) return;
 
-    if (widget.rebuildWhen?.call(value) == false) {
-      return;
+    if (value is T) {
+      if (widget.rebuildWhen?.call(value) == false) {
+        return;
+      }
     }
 
     setState(() {});
@@ -80,9 +81,8 @@ class _WireDataBuilderState<T> extends State<WireDataBuilder<T>> {
   @override
   void dispose() {
     if (!widget.isStatic) {
-      Wire.data<T>(widget.dataKey).unsubscribe(_onWireData);
+      Wire.data<T>(widget.dataKey).unsubscribe(listener: _onWireData);
     }
-    print('> WireDataBuilder ${widget.dataKey} -> dispose');
     super.dispose();
   }
 }

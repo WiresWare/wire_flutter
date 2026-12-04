@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:wire/wire.dart';
 import 'package:wire_example_shared/todo/const/data_keys.dart';
 import 'package:wire_flutter/wire_flutter.dart';
-import 'package:wire_flutter_todo/flutter/const/ArchSampleKeys.dart';
+import 'package:wire_flutter_todo/flutter/const/arch_sample_keys.dart';
 
 class Stats extends StatelessWidget {
   Stats() : super(key: ArchSampleKeys.statsCounter);
@@ -26,7 +26,7 @@ class Stats extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: 8.0),
                 child: Text(
                   'Completed Todos',
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
               Padding(
@@ -34,14 +34,14 @@ class Stats extends StatelessWidget {
                 child: Text(
                   '$numCompleted',
                   key: ArchSampleKeys.statsNumCompleted,
-                  style: Theme.of(context).textTheme.headline2,
+                  style: Theme.of(context).textTheme.displayMedium,
                 ),
               ),
               Padding(
                 padding: EdgeInsets.only(bottom: 8.0),
                 child: Text(
                   'Active Todos',
-                  style: Theme.of(context).textTheme.headline6,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
               Padding(
@@ -49,7 +49,7 @@ class Stats extends StatelessWidget {
                 child: Text(
                   '$notCompletedCount',
                   key: ArchSampleKeys.statsNumActive,
-                  style: Theme.of(context).textTheme.headline2,
+                  style: Theme.of(context).textTheme.displayMedium,
                 ),
               )
             ],

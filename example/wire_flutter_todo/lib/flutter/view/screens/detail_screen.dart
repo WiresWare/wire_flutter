@@ -7,7 +7,7 @@ import 'package:wire/wire.dart';
 import 'package:wire_example_shared/todo/const/view_signals.dart';
 import 'package:wire_example_shared/todo/data/vo/todo_vo.dart';
 import 'package:wire_flutter/wire_flutter.dart';
-import 'package:wire_flutter_todo/flutter/const/ArchSampleKeys.dart';
+import 'package:wire_flutter_todo/flutter/const/arch_sample_keys.dart';
 import 'package:wire_flutter_todo/flutter/view/screens/add_edit_screen.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -63,13 +63,13 @@ class DetailScreen extends StatelessWidget {
                         child: Text(
                           todoVO.text,
                           key: ArchSampleKeys.detailsTodoItemTask,
-                          style: Theme.of(context).textTheme.headline6,
+                          style: Theme.of(context).textTheme.titleLarge,
                         ),
                       ),
                       Text(
                         todoVO.note,
                         key: ArchSampleKeys.detailsTodoItemNote,
-                        style: Theme.of(context).textTheme.subtitle1,
+                        style: Theme.of(context).textTheme.titleMedium,
                       )
                     ],
                   ),
@@ -81,13 +81,13 @@ class DetailScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Edit Todo',
-        child: Icon(Icons.edit),
         key: ArchSampleKeys.editTodoFab,
         onPressed: () {
           Navigator.of(context).push(
             MaterialPageRoute(builder: (context) => AddEditScreen(id: id)),
           );
         },
+        child: Icon(Icons.edit),
       ),
     );
   }
