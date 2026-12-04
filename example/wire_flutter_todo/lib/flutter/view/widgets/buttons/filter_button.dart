@@ -4,7 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:wire_example_shared/todo/const/filter_values.dart';
-import 'package:wire_flutter_todo/flutter/const/arch_sample_keys.dart';
+import 'package:wire_flutter_todo/flutter/const/ArchSampleKeys.dart';
 
 class FilterButton extends StatelessWidget {
   final PopupMenuItemSelected<FilterValues> onSelected;

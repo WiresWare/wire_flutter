@@ -3,8 +3,8 @@
 // in the LICENSE file.
 
 import 'package:flutter/material.dart';
-import 'package:wire_flutter_todo/flutter/enum/extra_action.dart';
-import 'package:wire_flutter_todo/flutter/const/arch_sample_keys.dart';
+import 'package:wire_flutter_todo/flutter/enum/ExtraAction.dart';
+import 'package:wire_flutter_todo/flutter/const/ArchSampleKeys.dart';
 
 class ExtraActionsButton extends StatelessWidget {
   final PopupMenuItemSelected<ExtraAction> onSelected;

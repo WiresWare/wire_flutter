@@ -11,7 +11,7 @@ import 'package:wire_example_shared/todo/data/dto/edit_dto.dart';
 import 'package:wire_example_shared/todo/data/dto/input_dto.dart';
 import 'package:wire_example_shared/todo/data/vo/todo_vo.dart';
 import 'package:wire_flutter/wire_flutter.dart';
-import 'package:wire_flutter_todo/flutter/const/arch_sample_keys.dart';
+import 'package:wire_flutter_todo/flutter/const/ArchSampleKeys.dart';
 
 class AddEditScreen extends StatefulWidget {
   final String? id;
